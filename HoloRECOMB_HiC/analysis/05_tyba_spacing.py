@@ -70,22 +70,22 @@ for r in S.itertuples():
     ax.errorbar(r.mean_chr_Mb, r.median_spacing_kb, yerr=[[r.median_spacing_kb - r.q1_kb], [r.q3_kb - r.median_spacing_kb]], fmt='none', ecolor=STY[r.library][0], elinewidth=0.6, alpha=0.5)
     pt(ax, r.library, r.mean_chr_Mb, r.median_spacing_kb)
 logax(ax, [10, 20, 50, 100, 200], [50, 100, 200, 500, 1000]); ax.set_xlim(10, 400); ax.set_ylim(40, 1500)
-ax.set_xlabel('Mean chromosome size (Mbp)'); ax.set_ylabel('$\\it{Tyba}$ inter-array spacing (kbp)')
-ax.text(0.03, 0.97, f'{st["a"]["n"]} species\nSpearman ρ = {st["a"]["rho"]:.2f}, $p$ {pf(st["a"]["P"])}', transform=ax.transAxes, va='top', fontsize=5.8); Lt(1, 2, 'a')
+ax.set_xlabel('Mean chromosome size (Mbp)'); ax.set_ylabel('Inter-array spacing (kbp)')
+ax.text(0.03, 0.97, f'{st["a"]["n"]} species\nSpearman ρ = {st["a"]["rho"]:.2f}, P {pf(st["a"]["P"])}', transform=ax.transAxes, va='top', fontsize=5.8); Lt(1, 2, 'a')
 ax = A(64, 5, 37, 42)
 for r in R.itertuples(): pt(ax, r.library, r.median_spacing_kb, r.shoulder_Mb)
 for f_ in (5, 10, 15):
     xs = np.array([150, 800]); ax.plot(xs, xs * f_ / 1e3, color='#BDBDBD', lw=0.5, ls=':'); xl = min(900, 7.2e3 / f_)
     ax.text(xl, xl * f_ / 1e3, f'{f_}×', fontsize=5.2, color='#9E9E9E', va='bottom', ha='right')
 logax(ax, [200, 500, 1000], [1, 2, 3, 4, 6, 8, 12]); ax.set_xlim(150, 1000); ax.set_ylim(1.0, 14)
-ax.set_xlabel('$\\it{Tyba}$ inter-array spacing (kbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
-ax.text(0.03, 0.97, f'{st["b"]["n"]} species\nSpearman ρ = {st["b"]["rho"]:.2f}, $p$ {pf(st["b"]["P"])}\nadjusted for chromosome size:\nspacing $p$ {pf(st["b"]["partial_spacing_P"])}',
+ax.set_xlabel('Inter-array spacing (kbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
+ax.text(0.03, 0.97, f'{st["b"]["n"]} species\nSpearman ρ = {st["b"]["rho"]:.2f}, P {pf(st["b"]["P"])}\nadjusted for chromosome size:\nspacing P {pf(st["b"]["partial_spacing_P"])}',
         transform=ax.transAxes, va='top', ha='left', fontsize=5.6); Lt(53, 2, 'b')
 ax = A(116, 5, 37, 42)
 for r in Cr.itertuples(): pt(ax, r.library, r.median_spacing_kb, r.shoulder_Mb, s=12, alpha=0.85)
 logax(ax, [100, 200, 500, 1000], [1, 2, 4, 8]); ax.set_xlim(60, 1500); ax.set_ylim(0.5, 16)
-ax.set_xlabel('$\\it{Tyba}$ inter-array spacing (kbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
-ax.text(0.03, 0.97, f'{st["c"]["n_chr"]} chromosomes, {st["c"]["n_species"]} species\nmixed model $p$ {pf(st["c"]["mixed_P"])}\nwithin species $p$ {pf(st["c"]["within_P"])}',
+ax.set_xlabel('Inter-array spacing (kbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
+ax.text(0.03, 0.97, f'{st["c"]["n_chr"]} chromosomes, {st["c"]["n_species"]} species\nmixed model P {pf(st["c"]["mixed_P"])}\nwithin species P {pf(st["c"]["within_P"])}',
         transform=ax.transAxes, va='top', fontsize=5.8); Lt(105, 2, 'c')
 h = [Line2D([], [], marker=STY[k][1], ls='', markerfacecolor='white' if k in OPEN else STY[k][0], markeredgecolor=STY[k][0], markersize=3.6, label=LAB(k))
      for k in ORDER if k in set(S.library)]

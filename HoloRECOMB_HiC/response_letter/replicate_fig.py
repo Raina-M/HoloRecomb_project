@@ -1,5 +1,5 @@
-"""Response letter only. Response Fig. 1: reproducibility of somatic Hi-C contact decay between two Arima
-libraries from leaf tissue. Run after analysis/01-04. Output: results/response_letter/Response_Fig_HiC_replicates.{pdf,svg,png}"""
+"""Response letter only. Response Fig. 6: reproducibility of somatic Hi-C contact decay between two Arima
+libraries from leaf tissue. Run after analysis/01-04. Output: results/response_letter/Response_Fig_6_HiC_libraries.{pdf,svg,png}"""
 import os, sys, re, numpy as np, pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from hicps import load_library, ps_all_pixels, local_slope, RES, STY, LAB, FONT, results
@@ -44,7 +44,7 @@ axb.plot([0.8, 9], [0.8, 9], ls=':', color='#888888', lw=0.7); axb.set_xscale('l
 for a in (axb.xaxis, axb.yaxis): a.set_major_formatter(fmt); a.set_minor_formatter(NullFormatter())
 axb.set_xticks([1, 2, 4, 8]); axb.set_yticks([1, 2, 4, 8]); axb.set_xlabel('Shoulder, library 1 (Mbp)'); axb.set_ylabel('Shoulder, library 2 (Mbp)')
 n, rho, P = re.findall(r'\((\d+) species\): Spearman rho = ([0-9.]+), P = ([0-9.e-]+)', txt)[0]; fm, fx = re.findall(r'fold difference median ([0-9.]+), max ([0-9.]+)', txt)[0]
-axb.text(0.04, 0.97, f'{n} species (open: R. ridleyi, library 2 failed;\nnot included)\nSpearman ρ = {float(rho):.2f}, $p$ < 0.001\nmedian fold difference {float(fm):.1f} (max {float(fx):.1f})',
+axb.text(0.04, 0.97, f'{n} species (open: R. ridleyi, library 2 failed;\nnot included)\nSpearman ρ = {float(rho):.2f}, P < 0.001\nmedian fold difference {float(fm):.1f} (max {float(fx):.1f})',
          transform=axb.transAxes, va='top', fontsize=5.2)
 fig.text(0.01, 0.465, 'b', fontsize=9, fontweight='bold')
 # c
@@ -69,7 +69,7 @@ axd.set_xscale('log'); axd.set_yscale('log'); axd.set_xlim(10, 450); axd.set_yli
 for a in (axd.xaxis, axd.yaxis): a.set_major_formatter(fmt); a.set_minor_formatter(NullFormatter())
 axd.set_xticks([10, 20, 50, 100, 200, 400]); axd.set_yticks([1, 2, 4, 8]); axd.set_xlabel('Mean chromosome size (Mbp)'); axd.set_ylabel('P(s) shoulder (Mbp)')
 a0, a1 = F.iloc[0], F.iloc[1]; pp = lambda p: '< 0.001' if p < 0.001 else f'= {p:.3f}' if p < 0.01 else f'= {p:.2f}'
-axd.text(0.03, 0.97, f"filled: Fig. 4c (deeper library)\nopen: other library\nρ = {a0.rho:.2f} / {a1.rho:.2f}\nmixed model $p$ {pp(a0.P_mm)} / {pp(a1.P_mm)}\n"
-         f"within species $p$ = {a0.P_within:.2f} / {a1.P_within:.2f}", transform=axd.transAxes, va='top', fontsize=5.2)
+axd.text(0.03, 0.97, f"filled: Fig. 4c (deeper library)\nopen: other library\nρ = {a0.rho:.2f} / {a1.rho:.2f}\nmixed model P {pp(a0.P_mm)} / {pp(a1.P_mm)}\n"
+         f"within species P = {a0.P_within:.2f} / {a1.P_within:.2f}", transform=axd.transAxes, va='top', fontsize=5.2)
 fig.text(0.68, 0.465, 'd', fontsize=9, fontweight='bold')
-for e in ('pdf', 'svg', 'png'): fig.savefig(os.path.join(OUT, f'Response_Fig_HiC_replicates.{e}'), dpi=300)
+for e in ('pdf', 'svg', 'png'): fig.savefig(os.path.join(OUT, f'Response_Fig_6_HiC_libraries.{e}'), dpi=300)

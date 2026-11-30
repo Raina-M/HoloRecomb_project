@@ -60,7 +60,7 @@ def draw(ax, legend_ax=None, fs=6):
     ax.set_xscale('log'); ax.set_xlim(10, 450); ax.set_xticks([10, 20, 50, 100, 200, 400]); ax.set_xticklabels(['10', '20', '50', '100', '200', '400'])
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel('Chromosome size (Mbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
-    ax.text(0.03, 0.98, f'{A["n_species"]} species: Spearman ρ = {A["rho"]:.2f}, $p$ {pf(A["P_rho"])}\n{A["n_chr"]} chromosomes: mixed model $p$ {pf(A["P_mm"])}',
+    ax.text(0.03, 0.98, f'{A["n_species"]} species: Spearman ρ = {A["rho"]:.2f}, P {pf(A["P_rho"])}\n{A["n_chr"]} chromosomes: mixed model P {pf(A["P_mm"])}',
             transform=ax.transAxes, ha='left', va='top', fontsize=fs)
     h = [Line2D([], [], marker=STY[k][1], ls='', color=STY[k][0], markersize=3.8, label=LAB(k)) if k not in NR + LOW else
          Line2D([], [], marker=STY[k][1], ls='', markerfacecolor='white', markeredgecolor=STY[k][0], markersize=3.8, label=LAB(k)) for k in sp.index]

@@ -1,0 +1,2 @@
+species	mean_chr_length	h1_total	h2_total
+R. pubera	294499000	1472495000	1472495000

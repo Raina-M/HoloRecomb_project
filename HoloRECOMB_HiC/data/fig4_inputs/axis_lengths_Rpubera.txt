@@ -1,0 +1,11 @@
+species	nucleus	total_axis_length	mean_axis_length	note
+R. pubera	1	129.871	25.9742	full synapsis not observed in R. pubera; total ZYP1 length of 10 pachytene nuclei (table supplied 30 Nov 2026)
+R. pubera	2	78.053	15.6106	
+R. pubera	3	100.782	20.1564	
+R. pubera	4	140.762	28.1524	
+R. pubera	5	111.073	22.2146	
+R. pubera	6	143.31	28.6620	
+R. pubera	7	135.647	27.1294	
+R. pubera	8	168.235	33.6470	
+R. pubera	9	140.46	28.0920	
+R. pubera	10	156.535	31.3070	

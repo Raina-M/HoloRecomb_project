@@ -3,7 +3,8 @@ a  ZYP1 axis length per Mb (per nucleus) against mean chromosome size
 b  double-crossover frequency against proportional axis length (per chromosome), mixed model
 c  P(s) shoulder against chromosome size (as Fig4c_Ps_shoulder)
 d  local P(s) slope and contact maps with Tyba arrays for three species
-e  simulated against measured axis length per Mb (polymer model, companion study)
+e  simulated (Tyba arrays as loop-extruder barriers, pachytene-like) against measured axis length per Mb
+   R. pubera (ten nuclei; full synapsis not observed) is included in a and in the fit
 """
 import os, sys, json, numpy as np, pandas as pd, scipy.stats as ss, statsmodels.formula.api as smf, warnings
 warnings.filterwarnings('ignore')
@@ -18,11 +19,18 @@ OUT = results()
 plt.rcParams.update({**FONT, 'font.size': 6.5, 'axes.linewidth': 0.6, 'xtick.major.width': 0.6,
                      'ytick.major.width': 0.6, 'xtick.minor.width': 0.4, 'ytick.minor.width': 0.4, 'xtick.major.size': 2.5, 'ytick.major.size': 2.5,
                      'xtick.minor.size': 1.5, 'ytick.minor.size': 1.5, 'pdf.fonttype': 42, 
-                     'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False})
+                     'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False, 'axes.formatter.use_mathtext': False})
 MM = 1 / 25.4; W, H = 180, 176
 fig = plt.figure(figsize=(W * MM, H * MM))
 def ax_mm(x, y, w, h, **kw):          # x, y from top-left, in mm
     return fig.add_axes([x / W, 1 - (y + h) / H, w / W, h / H], **kw)
+def rich(x, y, parts, size, ha='center', va='top', color='k'):
+    # several text objects in a row (e.g. italic species name followed by upright text); x, y in mm from top-left
+    from matplotlib.font_manager import FontProperties
+    r = fig.canvas.get_renderer(); ws = [r.get_text_width_height_descent(t, FontProperties(family='Arial', style=st, size=size), ismath=False)[0] for t, st in parts]
+    tot = sum(ws); x0 = x / W * fig.bbox.width - (tot / 2 if ha == 'center' else 0)
+    for (t, st), w in zip(parts, ws):
+        fig.text(x0 / fig.bbox.width, 1 - y / H, t, fontsize=size, fontstyle=st, ha='left', va=va, color=color); x0 += w
 def label(x, y, t):
     fig.text(x / W, 1 - y / H, t, fontsize=9, fontweight='bold', va='top', ha='left')
 pf = lambda p: '< 0.001' if p < 0.001 else f'= {p:.3f}' if p < 0.01 else f'= {p:.2f}'
@@ -33,6 +41,9 @@ src = {}
 # ---------------------------------------------------------------- a: axis per Mb
 axl = pd.read_csv(os.path.join(IN, 'axis_lengths.txt'), sep='\t')
 chl = pd.read_csv(os.path.join(IN, 'chrs_lengths.txt'), sep='\t')
+# R. pubera (10 nuclei; full synapsis not observed; single haplotype assembly): added to the six species
+axl = pd.concat([axl, pd.read_csv(os.path.join(IN, 'axis_lengths_Rpubera.txt'), sep='\t')[['species', 'total_axis_length', 'mean_axis_length']]], ignore_index=True)
+chl = pd.concat([chl, pd.read_csv(os.path.join(IN, 'chrs_lengths_Rpubera.txt'), sep='\t')], ignore_index=True)
 chl['hap_Mb'] = (chl.h1_total + chl.h2_total) / 2 / 1e6; chl['chr_Mb'] = chl.mean_chr_length / 1e6
 a = axl.merge(chl[['species', 'hap_Mb', 'chr_Mb']], on='species'); a['axis_per_Mb'] = a.total_axis_length / a.hap_Mb
 sa = a.groupby('species').agg(chr_Mb=('chr_Mb', 'first'), hap_Mb=('hap_Mb', 'first'), med=('axis_per_Mb', 'median'),
@@ -44,7 +55,7 @@ src['a'] = a; src['a_species'] = sa
 for i, (nm, ttl) in enumerate((('raw', 'ZYP1 (white), DAPI (blue)'), ('skel', 'Skeletonised ZYP1'))):
     axi = ax_mm(6, 6 + i * 27.5, 25, 25); axi.imshow(plt.imread(os.path.join(IN, f'micro_{nm}.png'))); axi.set_axis_off()
     axi.text(0.5, -0.02, ttl, transform=axi.transAxes, ha='center', va='top', fontsize=5.5)
-fig.text(18.5 / W, 1 - 2.2 / H, 'R. breviuscula, pachytene', fontsize=5.5, ha='center', va='top', fontstyle='italic')
+rich(18.5, 2.2, [('R. breviuscula', 'italic'), (' (pachytene)', 'normal')], 5.5)
 ax = ax_mm(41, 5, 42, 46)
 rng = np.random.default_rng(3)
 for sp, g in a.groupby('species'):
@@ -52,12 +63,13 @@ for sp, g in a.groupby('species'):
     ax.scatter(x, g.axis_per_Mb, s=6, color=c, alpha=0.45, linewidth=0, marker=m, zorder=2)
     r = sa.loc[sp]; ax.errorbar(r.chr_Mb, r.med, yerr=[[r.med - r.q1], [r.q3 - r.med]], fmt='none', ecolor='k', elinewidth=0.6, capsize=1.2, zorder=3)
     ax.scatter(r.chr_Mb, r.med, s=30, color=c, marker=m, edgecolor='k', linewidth=0.5, zorder=4)
-xs = np.logspace(np.log10(30), np.log10(100), 30); ax.plot(xs, 10 ** oa.predict(pd.DataFrame(dict(chr_Mb=xs))), color='#4D4D4D', ls='--', lw=1.0, zorder=1)
-ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(28, 110); ax.set_ylim(0.09, 0.45)
-ax.xaxis.set_major_locator(FixedLocator([30, 50, 100])); ax.yaxis.set_major_locator(FixedLocator([0.1, 0.2, 0.3, 0.4]))
+xs = np.logspace(np.log10(30), np.log10(320), 30); ax.plot(xs, 10 ** oa.predict(pd.DataFrame(dict(chr_Mb=xs))), color='#4D4D4D', ls='--', lw=1.0, zorder=1)
+ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(28, 340); ax.set_ylim(0.045, 0.45)
+ax.xaxis.set_major_locator(FixedLocator([30, 50, 100, 200, 300])); ax.yaxis.set_major_locator(FixedLocator([0.05, 0.1, 0.2, 0.3, 0.4]))
+ax.text(sa.loc['R. pubera', 'chr_Mb'], a[a.species == 'R. pubera'].axis_per_Mb.max() * 1.1, 'R. pubera', fontstyle='italic', fontsize=5.6, ha='center', va='bottom', color=STY['pubera'][0])
 for A in (ax.xaxis, ax.yaxis): A.set_major_formatter(gfmt); A.set_minor_formatter(NullFormatter())
-ax.set_xlabel('Mean chromosome size (Mbp)'); ax.set_ylabel('Axis length per Mbp (µm Mbp$^{-1}$)')
-ax.text(0.97, 0.97, f'6 species, {len(a)} nuclei\nlog-log fit of species medians: $p$ {pf(oa.pvalues.iloc[1])}\nSpearman ρ = {ra:.2f}, $p$ {pf(pa)}', transform=ax.transAxes, ha='right', va='top', fontsize=5.8)
+ax.set_xlabel('Mean chromosome size (Mbp)'); ax.set_ylabel('Axis length per Mbp (µm)'); ax.yaxis.set_label_coords(-0.155, 0.5)
+ax.text(0.97, 0.97, f'{len(sa)} species, {len(a)} nuclei\nlog-log fit of species medians: P {pf(oa.pvalues.iloc[1])}\nSpearman ρ = {ra:.2f}, P {pf(pa)}', transform=ax.transAxes, ha='right', va='top', fontsize=5.8)
 label(1, 2, 'a')
 
 # ---------------------------------------------------------------- b: DCO vs axis
@@ -69,7 +81,7 @@ for sp, g in b.groupby('species'):
     c, m = STY[k(sp)]; ax.scatter(g.axis_um, g.dco_pct, s=16, color=c, marker=m, edgecolor='white', linewidth=0.3, zorder=3)
 xs = np.linspace(b.axis_um.min(), b.axis_um.max(), 20); ax.plot(xs, mb.params.iloc[0] + mb.params.iloc[1] * xs, color='#4D4D4D', ls='--', lw=1.0)
 ax.set_xlabel('Proportional axis length (µm)'); ax.set_ylabel('Double crossovers (%)'); ax.set_ylim(0, 6.3); ax.set_xlim(8.5, 23); ax.set_yticks(range(0, 6))
-ax.text(0.03, 0.97, f'5 species, {len(b)} chromosomes\nmixed model slope = {mb.params.iloc[1]:.2f} ± {mb.bse.iloc[1]:.2f}, $p$ {pf(mb.pvalues.iloc[1])}\n'
+ax.text(0.03, 0.97, f'5 species, {len(b)} chromosomes\nmixed model slope = {mb.params.iloc[1]:.2f} ± {mb.bse.iloc[1]:.2f}, P {pf(mb.pvalues.iloc[1])}\n'
         f'ΔAIC, axis vs chromosome length = {m2.aic - m1.aic:.1f}', transform=ax.transAxes, ha='left', va='top', fontsize=5.8)
 label(88, 2, 'b')
 src['b'] = b
@@ -102,7 +114,7 @@ ax.set_xscale('log'); ax.set_yscale('log'); ax.set_ylim(0.88, 9); ax.set_xlim(10
 ax.xaxis.set_major_locator(FixedLocator([10, 20, 50, 100, 200, 400])); ax.yaxis.set_major_locator(FixedLocator([1, 2, 3, 4, 6, 8]))
 for A in (ax.xaxis, ax.yaxis): A.set_major_formatter(gfmt); A.set_minor_formatter(NullFormatter())
 ax.set_xlabel('Mean chromosome size (Mbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
-ax.text(0.03, 0.97, f'{len(d4)} species: Spearman ρ = {rc:.2f}, $p$ {pf(pc)}\n{len(cm)} chromosomes: mixed model $p$ {pf(mm.pvalues.iloc[1])}', transform=ax.transAxes, ha='left', va='top', fontsize=5.8, bbox=dict(fc='white', ec='none', alpha=0.85, pad=0.5))
+ax.text(0.03, 0.97, f'{len(d4)} species: Spearman ρ = {rc:.2f}, P {pf(pc)}\n{len(cm)} chromosomes: mixed model P {pf(mm.pvalues.iloc[1])}', transform=ax.transAxes, ha='left', va='top', fontsize=5.8, bbox=dict(fc='white', ec='none', alpha=0.85, pad=0.5))
 h = [Line2D([], [], marker=STY[s][1], ls='', color=STY[s][0], markersize=3.8, label=LAB(s)) if s not in NR + LOW else
      Line2D([], [], marker=STY[s][1], ls='', markerfacecolor='white', markeredgecolor=STY[s][0], markersize=3.8, label=LAB(s)) for s in sp4.index]
 leg = fig.legend(handles=h, loc='upper left', bbox_to_anchor=(66 / W, 1 - 62 / H), fontsize=5.2, handletextpad=0.1, labelspacing=0.12, ncol=1)
@@ -158,27 +170,30 @@ for j, (s, seq, tf) in enumerate(D3):
     axt.set_xlim(WIN0 / 1e6, (WIN0 + WIN) / 1e6); axt.set_ylim(0, 1); axt.set_yticks([])
     for sp_ in ('top', 'right', 'left'): axt.spines[sp_].set_visible(False)
     axt.set_xticks([15, 20, 25, 30, 35]); axt.set_xticklabels(['15', '20', '25', '30', '35'], fontsize=5.6)
-    axt.text(0.5, -2.1, f'{len(t)} arrays, median spacing {spc:.0f} kbp', transform=axt.transAxes, fontsize=5.4, va='top', ha='center', color='#2E7D32')
+    axt.text(0.5, -2.1, f'{len(t)} arrays, median spacing {spc:.0f} kbp', transform=axt.transAxes, fontsize=5.4, va='top', ha='center', color='k')
     src[f'd_tyba_{s}'] = tw
 cax = ax_mm(117, 131, 1.6, 15); cb = fig.colorbar(pm, cax=cax); cb.ax.tick_params(labelsize=5.2, length=1.5, width=0.4); cb.outline.set_linewidth(0.4)
+cb.ax.yaxis.set_major_locator(FixedLocator([0.01, 0.1, 1])); cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}')); cb.ax.yaxis.set_minor_formatter(NullFormatter())
 cb.set_label('relative contacts', fontsize=5.2, labelpad=1)
-fig.text(58 / W, 1 - 169.5 / H, 'Position on chromosome 1 (Mbp). Green ticks, $\\it{Tyba}$ arrays; dashed line, P(s) shoulder', fontsize=5.6, ha='center', va='top')
+rich(58, 169.5, [('Position on chromosome 1 (Mbp). Green ticks, ', 'normal'), ('Tyba', 'italic'), (' arrays; dashed line, P(s) shoulder', 'normal')], 5.6)
 
 # ---------------------------------------------------------------- e: simulated vs measured axis
-e = pd.read_csv(os.path.join(IN, 'panel_e_source_corrected.csv'))   # measured values of R. ciliata and R. nervosa swapped back to match the per-nucleus data (axis_lengths.txt)
+e = pd.read_csv(os.path.join(IN, 'panel_e_source_blocking.csv'))   # simulated: mean (range) of 15-Mb regions, Tyba arrays as barriers to 500 loop extruders (simulated_axis_length_regions.csv); measured: as in a
 re_, pe = ss.pearsonr(e.axis_sim, e.axis_meas); rs, ps_ = ss.spearmanr(e.axis_sim, e.axis_meas)
+import itertools
+perm = np.array([ss.pearsonr(e.axis_sim, np.array(q))[0] for q in itertools.permutations(e.axis_meas)]); pperm = np.mean(perm >= re_ - 1e-12)
 loo = [ss.pearsonr(e.axis_sim.drop(i), e.axis_meas.drop(i))[0] for i in e.index]; bfit = np.polyfit(e.axis_sim, e.axis_meas, 1)
 ax = ax_mm(144, 129, 32, 31)
-ax.plot([0.1, 0.42], [0.1, 0.42], color='#BDBDBD', ls=':', lw=0.8); ax.text(0.39, 0.405, '1:1', fontsize=5.4, color='#9E9E9E', ha='right', va='bottom', rotation=45)
 xs = np.linspace(e.axis_sim.min(), e.axis_sim.max(), 10); ax.plot(xs, np.polyval(bfit, xs), color='#4D4D4D', ls='--', lw=1.0)
 for r in e.itertuples():
     s = k(r.species); c, m = STY[s]
     ax.errorbar(r.axis_sim, r.axis_meas, xerr=[[r.axis_sim - r.axis_sim_lo], [r.axis_sim_hi - r.axis_sim]], yerr=[[r.axis_meas - r.axis_meas_lo], [r.axis_meas_hi - r.axis_meas]],
                 fmt='none', ecolor=c, elinewidth=0.6, alpha=0.6)
     ax.scatter(r.axis_sim, r.axis_meas, s=22, color=c, marker=m, edgecolor='white', linewidth=0.3, zorder=3)
-ax.set_xlim(0.2, 0.42); ax.set_ylim(0.08, 0.42); ax.set_xticks([0.2, 0.3, 0.4]); ax.set_yticks([0.1, 0.2, 0.3, 0.4])
-ax.set_xlabel('Simulated axis length (µm Mbp$^{-1}$)'); ax.set_ylabel('Measured axis length (µm Mbp$^{-1}$)')
-ax.text(0.03, 0.97, f'r = {re_:.2f}, $p$ = {pe:.3f}\nleave-one-out r = {min(loo):.2f}-{max(loo):.2f}', transform=ax.transAxes, ha='left', va='top', fontsize=5.8)
+ax.set_xlim(0.40, 0.54); ax.set_ylim(0.08, 0.42); ax.set_xticks([0.40, 0.45, 0.50]); ax.set_yticks([0.1, 0.2, 0.3, 0.4])
+ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:.2f}'))
+ax.set_xlabel('Simulated axis length per Mbp (µm)'); ax.set_ylabel('Measured axis length per Mbp (µm)')
+ax.text(0.03, 0.97, f'r = {re_:.2f}, P = {pe:.3f}\nleave-one-out r = {min(loo):.2f}-{max(loo):.2f}', transform=ax.transAxes, ha='left', va='top', fontsize=5.8)
 label(129, 125, 'e')
 src['e'] = e
 
@@ -188,7 +203,7 @@ st = {'a': dict(spearman_rho=ra, P=pa, loglog_slope=oa.params.iloc[1], loglog_P=
       'b': dict(n_chr=int(len(b)), mixed_slope=mb.params.iloc[1], mixed_se=mb.bse.iloc[1], mixed_P=mb.pvalues.iloc[1], AIC_axis=m1.aic, AIC_chrMb=m2.aic,
                 pooled_R2_axis=smf.ols('dco_pct~axis_um', b).fit().rsquared_adj, pooled_R2_chrMb=smf.ols('dco_pct~chr_Mb', b).fit().rsquared_adj),
       'c': dict(spearman_rho=rc, P=pc, mixed_slope=mm.params.iloc[1], mixed_P=mm.pvalues.iloc[1], n_chr=int(len(cm))),
-      'e': dict(pearson_r=re_, P=pe, spearman_rho=rs, spearman_P=ps_, loo_min=min(loo), loo_max=max(loo), fit_slope=bfit[0], fit_intercept=bfit[1],
+      'e': dict(pearson_r=re_, P=pe, spearman_rho=rs, spearman_P=ps_, permutation_P=pperm, loo_min=min(loo), loo_max=max(loo), fit_slope=bfit[0], fit_intercept=bfit[1],
                 measured_over_simulated=dict(zip(e.species, (e.axis_meas / e.axis_sim).round(2))))}
 json.dump(st, open(results('Fig4_stats.json'), 'w'), indent=1, default=float)
 with pd.ExcelWriter(results('Fig4_source_data.xlsx')) as w:

@@ -48,7 +48,7 @@ for lib, d, lab, c in B:
     x, p, s, Lm, _ = curve(lib, d); m = x < 0.4 * Lm; ax.plot(x[m], s[m], color=c, lw=1, label=lab)
 ax.set_xscale('log'); ax.set_xlim(1e4, 4e7); ax.set_ylim(-1.6, -0.2); ax.axhline(-1, color='#BDBDBD', lw=0.4)
 ax.set_xlabel('Genomic distance s (bp)'); ax.set_ylabel('Local slope of P(s), all pixel pairs')
-ax.legend(frameon=False, fontsize=5, loc='lower right', title='$\\it{R.\\ breviuscula}$ libraries', title_fontsize=5); Lt(0.51, 0.985, 'b')
+lg = ax.legend(frameon=False, fontsize=5, loc='lower right', title='R. breviuscula', title_fontsize=5); lg.get_title().set_fontstyle('italic'); Lt(0.51, 0.985, 'b')
 # c
 ax = fig.add_axes([0.07, 0.376, 0.52, 0.247]); KS = [k for k in SP.index if k not in NR]
 cm = CH[CH.library.isin(KS) & CH.shoulder_Mb.notna()]

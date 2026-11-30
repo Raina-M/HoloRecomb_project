@@ -13,7 +13,7 @@ STY = {'alba': ('#17BECF', '^'), 'austrobrasiliensis': ('#6A3D9A', '^'), 'barbat
        'rugosa': ('#E7298A', '^'), 'tenerrima': ('#E31A1C', 'v'), 'tenuis': ('#A6761D', '^'), 'watsonii': ('#666666', '^')}
 ORDER = list(STY)
 LAB = lambda k: 'R. ' + k
-FONT = {'font.family': ['Arial', 'Liberation Sans'], 'pdf.fonttype': 42, 'svg.fonttype': 'none'}
+FONT = {'font.family': ['Arial', 'Liberation Sans'], 'pdf.fonttype': 42, 'svg.fonttype': 'none', 'axes.formatter.use_mathtext': False}
 
 
 def pf(p):

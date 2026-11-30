@@ -33,13 +33,13 @@ analysis/01_shoulders.py    shoulder per chromosome for all libraries, featurele
 analysis/02_fig4c.py        Fig. 4c statistics (Spearman, log-log OLS, linear mixed model, within-species slope)
 analysis/03_robustness.py   analysis settings, leave-one-species-out, depth, Poisson thinning
 analysis/04_replicates.py   agreement between the two libraries of a species, HiCRep SCC, Fig. 4c with the other library
-analysis/05_tyba_spacing.py Tyba inter-array spacing versus chromosome size and shoulder (Supplementary Fig. 13)
+analysis/05_tyba_spacing.py Tyba inter-array spacing versus chromosome size and shoulder (Supplementary Fig. 13a-c; panel d from ../polymer_simulations)
 anther/                     Hi-C from anthers at meiotic stages: enrichment over random ligation, background-corrected P(s)
 analysis/06_suppl_fig_hic.py Supplementary Fig. 12
 analysis/07_rugosa_diagnostic.py R. rugosa: why the shoulder is not resolved
-analysis/08_fig4.py         Fig. 4 (a-e), statistics and source data
+analysis/08_fig4.py         Fig. 4 (a-e), statistics and source data (a: seven species including R. pubera; e: barrier simulations)
 analysis/09_supplementary_table.py Supplementary Dataset 4 (xlsx)
-response_letter/            figures and tests used only in the response to referees
+response_letter/            figures and tests used only in the response to referees (Response Fig. 6, library reproducibility)
 run_all.sh                  runs everything after extraction
 ```
 
@@ -68,7 +68,12 @@ into `data/` to run the analyses without the extraction step. Small inputs are i
 | path | content |
 |---|---|
 | `data/tyba/tyba_arrays_merged10kb.tsv` | Tyba arrays (monomer runs < 10 kb apart merged) for all assemblies |
-| `data/fig4_inputs/` | ZYP1 axis lengths, double-crossover and polymer-simulation source data, and micrographs for Fig. 4a, b, e |
+| `data/fig4_inputs/axis_lengths.txt`, `chrs_lengths.txt` | Total ZYP1 axis length per pachytene nucleus and assembly sizes, six species (Fig. 4a) |
+| `data/fig4_inputs/axis_lengths_Rpubera.txt`, `chrs_lengths_Rpubera.txt` | The same for *R. pubera* (10 nuclei; full synapsis not observed; single assembled haplotype) |
+| `data/fig4_inputs/panel_b_DCO_axis_source.tsv` | Double-crossover frequency and proportional axis length per chromosome (Fig. 4b) |
+| `data/fig4_inputs/simulated_axis_length_regions.csv` | Simulated axis length of three 15-Mb regions per species, Tyba arrays as anchors or barriers (Supplementary Table 9) |
+| `data/fig4_inputs/panel_e_source_blocking.csv` | Fig. 4e: simulated (barriers, mean and range of regions) and measured axis length per Mb |
+| `data/fig4_inputs/micro_raw.png`, `micro_skel.png` | Micrographs of Fig. 4a |
 
 Each contact summary (`<library>/<chromosome>.npz`) contains:
 
@@ -85,7 +90,7 @@ Each contact summary (`<library>/<chromosome>.npz`) contains:
 
 Python >= 3.9 with numpy, scipy, pandas, statsmodels, matplotlib and openpyxl (`requirements.txt`). Extraction additionally
 needs Java and juicer_tools 2.20.00. Figures use Arial when it is installed; otherwise Liberation Sans, which has the same
-character widths.
+character widths. Text is written without mathtext, so that each label is one text object in PDF and SVG.
 
 ## Licence
 
