@@ -8,7 +8,7 @@ from matplotlib.lines import Line2D
 
 plt.rcParams.update({'font.family': ['Arial', 'Liberation Sans'], 'font.size': 6.5, 'pdf.fonttype': 42,
                      'svg.fonttype': 'none', 'axes.linewidth': 0.6,
-                     'mathtext.fontset': 'custom', 'mathtext.rm': 'Liberation Sans', 'mathtext.it': 'Liberation Sans:italic'})
+                     'mathtext.fontset': 'custom', 'mathtext.rm': 'Arial', 'mathtext.it': 'Arial:italic'})
 MM = 1 / 25.4; W, H = 180, 129
 fig = plt.figure(figsize=(W * MM, H * MM))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis('off')
@@ -54,6 +54,7 @@ D['R. pubera']['co'] = 'F2'                                    # F2 genetic map
 for s in ['R. breviuscula', 'R. pubera']: D[s]['mlh'] = 'f'
 for s in ['R. breviuscula', 'R. cephalotes', 'R. pubera', 'R. nervosa', 'R. ciliata', 'R. colorata', 'R. holoschoenoides', 'R. corymbosa']: D[s]['cyt'] = 'f'
 for s in ['R. breviuscula', 'R. cephalotes', 'R. ciliata', 'R. colorata', 'R. corymbosa', 'R. nervosa']: D[s]['axis'] = 'f'; D[s]['sim'] = 'f'
+D['R. pubera']['axis'] = 'f'                                   # two nuclei, full synapsis not observed; shown, not fitted (Fig. 4a)
 
 x0, xk, xh = 2.5, 29.0, 43.8      # species name, karyotype, haplotypes
 xc0, dx = 57.0, 7.2               # first data column, spacing
@@ -92,7 +93,7 @@ for i, (s, kar, hap) in enumerate(SP):
 yb = y0 + len(SP) * dy - 1.0
 ax.plot([x0, xc0 + 8 * dx + dx / 2], [yb, yb], color='k', lw=0.6)
 # totals
-TOT = {'asm': '20', 'hicL': '20', 'hicR': '12', 'hicA': '3', 'co': '7', 'mlh': '2', 'cyt': '8', 'axis': '6', 'sim': '6'}
+TOT = {'asm': '20', 'hicL': '20', 'hicR': '12', 'hicA': '3', 'co': '7', 'mlh': '2', 'cyt': '8', 'axis': '7', 'sim': '6'}
 yt = yb + 2.6
 ax.text(x0, yt, 'Total', ha='left', va='center', fontsize=6, fontweight='bold')
 ax.text(xh + 2.2, yt, '56', ha='center', va='center', fontsize=6, fontweight='bold')
@@ -124,7 +125,7 @@ rows = [
     ('Single-gamete CO maps', 'Pollen nuclei, scRNA-seq and scATAC-seq;\nCO landscapes, distal-to-central ratio,\nCO rate and interference (Figs. 2a, 3)', REC),
     ('Meiotic cytology', 'ZYP1, ASY1 and MLH1 immunostaining,\ntelomere FISH; synapsis initiation,\ntelomere clustering, axis length (Figs. 2, 4a,b)', CYT),
     ('Hi-C contact decay', 'Leaf (Arima Hi-C, Omni-C) and anther\n(Arima Hi-C) libraries; P(s) shoulder, two\nlibraries per species, $\\it{Tyba}$ spacing (Fig. 4c,d)', CHR),
-    ('Polymer simulations', 'Companion study; simulated against\nmeasured axis length per Mb (Fig. 4e)', MOD),
+    ('Polymer simulations', '$\\it{Tyba}$ arrays as loop-extruder anchors\nor barriers; simulated axis and loop length\n(Fig. 4e, Supplementary Figs. 13d, 14)', MOD),
 ]
 yb0, gap = 8.0, 3.2
 ys = []

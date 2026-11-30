@@ -1,0 +1,25 @@
+{
+ "count_stats": {
+  "n_nuclei": 10,
+  "mean": 5.7,
+  "sd": 1.3374935098492586,
+  "median": 5.5,
+  "min": 4.0,
+  "max": 9.0,
+  "var_over_mean": 0.3138401559454191,
+  "p_underdispersion": 0.029153945968408288,
+  "spearman_rho_length": 0.0,
+  "spearman_p": 1.0
+ },
+ "spacing": {
+  "pooled_NN_index": 1.042344051534751,
+  "null_2_5": 0.841764973998064,
+  "null_97_5": 1.1634757534031954,
+  "p_pooled": 0.2985402919416117
+ },
+ "excluded": [],
+ "dropped_fragments": [],
+ "hei_min_nucleus": [
+  "N10:8"
+ ]
+}

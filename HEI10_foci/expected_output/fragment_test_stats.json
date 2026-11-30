@@ -1,0 +1,16 @@
+{
+ "n_nuclei": 10,
+ "foci_mean": 5.7,
+ "foci_sd": 1.3374935098492586,
+ "n_fragments": 155,
+ "frag_median": 4.829,
+ "frag_max": 23.058,
+ "observed_fragments_2foci": 0,
+ "expected_mean": 9.2535,
+ "expected_95": [
+  5.0,
+  13.0
+ ],
+ "P": 9.999000099990002e-05,
+ "foci_within_0p3um_of_end": 0.24561403508771928
+}

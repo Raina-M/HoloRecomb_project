@@ -1,0 +1,7 @@
+analysis,nuclei,foci_mean,foci_sd,foci_range,variance_over_mean,P_underdispersion,NN_index,NN_P
+"MAIN: all fragments as traced, N10 counted with bright foci only (mPlum >= 8x)",10,5.7,1.34,4-9,0.31,0.029,1.04,0.3
+"All nuclei, fragments as traced",10,6.1,1.91,4-10,0.6,0.201,1.05,0.27
+N10 excluded,9,5.67,1.41,4-9,0.35,0.055,1.03,0.38
+Fragments N04:18 and N10:15 ignored,10,5.9,1.52,4-9,0.39,0.061,1.04,0.31
+"Fragments N04:18 and N10:15 ignored, N10 excluded",9,5.56,1.13,4-8,0.23,0.014,1.02,0.39
+"Fragments N04:18 and N10:15 ignored, N10 counted with bright foci only (mPlum >= 8x)",10,5.5,1.08,4-8,0.21,0.007,,
