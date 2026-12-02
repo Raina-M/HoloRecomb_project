@@ -1,4 +1,4 @@
-"""Step 5. Supplementary Fig. 13: Tyba inter-array spacing (distance between midpoints of consecutive arrays),
+"""Step 5. Extended Data Fig. 10: Tyba inter-array spacing (distance between midpoints of consecutive arrays),
 mean chromosome size and P(s) shoulder position, per species and per chromosome.
 Inputs : data/tyba/tyba_arrays_merged10kb.tsv (Tyba monomer runs < 10 kb apart merged; haplotype used for Hi-C, see
          config/libraries.tsv, column tyba_annotation); results/species_shoulder.tsv, chromosome_shoulder.tsv (step 1)
@@ -41,6 +41,10 @@ S.to_csv(results('tyba_spacing_species.tsv'), sep='\t', index=False); C.to_csv(r
 
 R = S[S.resolved]; st = {}
 st['a'] = dict(zip(('rho', 'P'), ss.spearmanr(S.mean_chr_Mb, S.median_spacing_kb)), n=len(S), spacing_range_kb=(S.median_spacing_kb.min(), S.median_spacing_kb.max()))
+st['a']['pearson_log_r'], st['a']['pearson_log_P'] = ss.pearsonr(np.log10(S.mean_chr_Mb), np.log10(S.median_spacing_kb))
+ma = smf.mixedlm('np.log10(median_spacing_kb)~np.log10(chr_Mb)', C, groups=C.library).fit(reml=True); ba, sea, pwa = within_slope(C, 'chr_Mb', 'median_spacing_kb', 'library')
+st['a_chr'] = dict(n_chr=len(C), n_species=C.library.nunique(), mixed_slope=ma.params.iloc[1], mixed_se=ma.bse.iloc[1], mixed_P=ma.pvalues.iloc[1],
+                   within_slope=ba, within_se=sea, within_P=pwa, spearman=ss.spearmanr(C.chr_Mb, C.median_spacing_kb)[0], spearman_P=ss.spearmanr(C.chr_Mb, C.median_spacing_kb)[1])
 mp = smf.ols('np.log10(shoulder_Mb)~np.log10(median_spacing_kb)+np.log10(mean_chr_Mb)', R).fit()
 st['b'] = dict(zip(('rho', 'P'), ss.spearmanr(R.median_spacing_kb, R.shoulder_Mb)), n=len(R), partial_spacing_P=mp.pvalues.iloc[1], partial_chr_P=mp.pvalues.iloc[2],
                intervals_per_domain=(R.intervals_per_domain.min(), R.intervals_per_domain.max()))
@@ -55,7 +59,7 @@ print(S.round(2).to_string())
 # figure
 plt.rcParams.update({**FONT, 'font.size': 6.5, 'axes.linewidth': 0.6, 'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False})
 pf = lambda p: '< 0.001' if p < 0.001 else f'= {p:.2f}' if p >= 0.01 else f'= {p:.3f}'
-OPEN = set(S[S.low_depth | ~S.resolved].library)
+OPEN = set()   # all symbols filled (low-depth and unresolved libraries are identified in the legend text)
 fmt = FuncFormatter(lambda v, _: f'{v:g}')
 def logax(ax, xt, yt):
     ax.set_xscale('log'); ax.set_yscale('log'); ax.xaxis.set_major_locator(FixedLocator(xt)); ax.yaxis.set_major_locator(FixedLocator(yt))
@@ -66,12 +70,13 @@ def pt(ax, k, x, y, s=24, alpha=1):
 W, H = 180, 62; fig = plt.figure(figsize=(W / 25.4, H / 25.4))
 A = lambda x, y, w, h: fig.add_axes([x / W, 1 - (y + h) / H, w / W, h / H]); Lt = lambda x, y, t: fig.text(x / W, 1 - y / H, t, fontsize=9, fontweight='bold', va='top')
 ax = A(12, 5, 37, 42)
-for r in S.itertuples():
-    ax.errorbar(r.mean_chr_Mb, r.median_spacing_kb, yerr=[[r.median_spacing_kb - r.q1_kb], [r.q3_kb - r.median_spacing_kb]], fmt='none', ecolor=STY[r.library][0], elinewidth=0.6, alpha=0.5)
-    pt(ax, r.library, r.mean_chr_Mb, r.median_spacing_kb)
-logax(ax, [10, 20, 50, 100, 200], [50, 100, 200, 500, 1000]); ax.set_xlim(10, 400); ax.set_ylim(40, 1500)
-ax.set_xlabel('Mean chromosome size (Mbp)'); ax.set_ylabel('Inter-array spacing (kbp)')
-ax.text(0.03, 0.97, f'{st["a"]["n"]} species\nSpearman ρ = {st["a"]["rho"]:.2f}, P {pf(st["a"]["P"])}', transform=ax.transAxes, va='top', fontsize=5.8); Lt(1, 2, 'a')
+for r in C.itertuples(): ax.scatter(r.chr_Mb, r.median_spacing_kb, marker=STY[r.library][1], s=7, facecolor=STY[r.library][0], edgecolor='none', alpha=0.6, zorder=2)
+for r in S.itertuples(): pt(ax, r.library, r.mean_chr_Mb, r.median_spacing_kb)
+xs = np.array([8, 400]); ax.plot(xs, 10 ** (ma.params.iloc[0] + ma.params.iloc[1] * np.log10(xs)), color='#616161', lw=0.7, ls='--', zorder=1)
+logax(ax, [10, 20, 50, 100, 200], [50, 100, 200, 500, 1000]); ax.set_xlim(8, 400); ax.set_ylim(40, 2500)
+ax.set_xlabel('Chromosome size (Mbp)'); ax.set_ylabel('Inter-array spacing (kbp)')
+ax.text(0.03, 0.97, f'{st["a_chr"]["n_chr"]} chromosomes, {st["a_chr"]["n_species"]} species\nmixed model P {pf(st["a_chr"]["mixed_P"])}\nwithin species P {pf(st["a_chr"]["within_P"])}',
+        transform=ax.transAxes, va='top', fontsize=5.6); Lt(1, 2, 'a')
 ax = A(64, 5, 37, 42)
 for r in R.itertuples(): pt(ax, r.library, r.median_spacing_kb, r.shoulder_Mb)
 for f_ in (5, 10, 15):
@@ -83,7 +88,7 @@ ax.text(0.03, 0.97, f'{st["b"]["n"]} species\nSpearman ρ = {st["b"]["rho"]:.2f}
         transform=ax.transAxes, va='top', ha='left', fontsize=5.6); Lt(53, 2, 'b')
 ax = A(116, 5, 37, 42)
 for r in Cr.itertuples(): pt(ax, r.library, r.median_spacing_kb, r.shoulder_Mb, s=12, alpha=0.85)
-logax(ax, [100, 200, 500, 1000], [1, 2, 4, 8]); ax.set_xlim(60, 1500); ax.set_ylim(0.5, 16)
+logax(ax, [100, 200, 500, 1000], [1, 2, 4, 8]); ax.set_xlim(60, 1500); ax.set_ylim(0.5, 32)
 ax.set_xlabel('Inter-array spacing (kbp)'); ax.set_ylabel('P(s) shoulder position (Mbp)')
 ax.text(0.03, 0.97, f'{st["c"]["n_chr"]} chromosomes, {st["c"]["n_species"]} species\nmixed model P {pf(st["c"]["mixed_P"])}\nwithin species P {pf(st["c"]["within_P"])}',
         transform=ax.transAxes, va='top', fontsize=5.8); Lt(105, 2, 'c')

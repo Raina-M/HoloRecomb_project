@@ -1,0 +1,20 @@
+species	annotation	chromosomes	assembly_Mb	arrays	arrays_per_Mb	mean_array_kb	median_array_kb	max_array_kb	Tyba_Mb	pct_assembly	median_spacing_kb	IQR_spacing_kb	windows_1Mb_with_Tyba_pct	largest_Tyba_free_Mb	largest_internal_only
+R. alba	Rhync_alba.chr	13	235.760	945	4.008	18.810	12.551	127.386	17.776	7.540	221.821	125-347	100.000	0.960	False
+R. austrobrasiliensis	Rhync_austrobrasiliensis_6344D.hic.hap	18	2117.335	5187	2.450	10.321	10.281	64.834	53.536	2.528	371.271	209-553	97.834	2.304	False
+R. barbata	Rhync_barbata_hap1	5		439		24.527	11.558	181.131	10.767		481.600	50-1290		15.691	True
+R. breviuscula	Rhync_breviuscula.hap1	5	368.050	989	2.687	16.155	16.181	85.713	15.977	4.341	345.117	208-497	97.297	3.852	False
+R. cephalotes	Rhync_cephalotes.hap1	9	303.605	1317	4.338	16.514	15.417	170.375	21.750	7.164	223.700	149-302	99.674	0.722	False
+R. ciliata	Rhync_ciliata_6041A.hic.hap1	5	462.110	1309	2.833	16.623	16.330	97.665	21.760	4.709	291.943	120-508	96.137	2.056	False
+R. colorata	Rhync_colorata.hap1	5	432.485	955	2.208	19.083	20.030	59.720	18.225	4.214	427.120	233-619	97.018	1.781	False
+R. corymbosa	Rhync_corymbosa_6179D.asm.hic.FINAL.hap1	9	348.120	1222	3.510	29.261	26.482	210.034	35.757	10.271	251.351	97-407	98.295	2.022	False
+R. gaudichaudii	Rhync_gaudichaudii.chr.h3	5	351.595	431	1.226	23.953	22.978	180.835	10.324	2.936	655.092	309-1203	78.814	2.973	False
+R. holoschoenoides	Rhync_holoschoenoides_hap1	5	254.650	545	2.140	15.030	11.027	121.804	8.192	3.217	391.398	281-567	91.440	3.901	False
+R. nervosa	Rhync_nervosa_6321B.asm.hic.hap1	5	450.940	1239	2.748	15.691	15.712	80.933	19.442	4.311	320.750	125-522	97.130	2.165	False
+R. pubera	Rhync_pubera	5	1472.495	3105	2.109	16.141	15.709	86.704	50.118	3.404	457.039	304-614	97.358	3.943	False
+R. radicans	Rhync_radicans	5	350.290	589	1.681	35.303	27.833	331.615	20.793	5.936	530.895	261-796	88.669	3.466	False
+R. ridleyi	Rhync_ridleyi.asm.hic.hap1	6	423.270	550	1.299	104.172	35.303	860.019	57.295	13.536	547.671	273-1133	74.005	2.837	False
+R. riparia	Rhync_riparia_5519C.hap1	5	296.930	764	2.573	41.403	31.284	265.850	31.632	10.653	371.872	241-527	98.997	1.646	False
+R. rugosa	Rhync_rugosa	18	234.490	904	3.855	19.590	17.788	89.379	17.709	7.552	256.756	151-354	99.587	1.080	False
+R. tenerrima	Rhync_tenerrima	10	474.850	992	2.089	18.566	15.889	328.848	18.417	3.878	436.373	224-657	94.179	2.304	False
+R. tenuis	Rhync_tenuis.hap	2	348.145	879	2.525	10.099	10.316	54.744	8.877	2.550	349.997	216-526	97.421	1.798	False
+R. watsonii	Rhync_watsonii	5	357.320	588	1.646	31.826	29.805	181.181	18.714	5.237	561.865	246-838	89.694	3.625	False

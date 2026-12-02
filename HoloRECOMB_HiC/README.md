@@ -2,7 +2,7 @@
 
 Code for the Hi-C contact-decay analyses in Zhang, Steckenborn, Castellani *et al.*, "A holocentric pangenome links karyotype
 evolution to meiotic recombination" (Marques Lab, Max Planck Institute for Plant Breeding Research). It produces Fig. 4 and its
-statistics, Supplementary Fig. 12, Supplementary Fig. 13, Supplementary Dataset 4 and the Hi-C figures of
+statistics, Supplementary Fig. 13, Extended Data Fig. 10, Supplementary Dataset 4 and the Hi-C figures of
 the response to referees.
 
 ## What is measured
@@ -33,12 +33,14 @@ analysis/01_shoulders.py    shoulder per chromosome for all libraries, featurele
 analysis/02_fig4c.py        Fig. 4c statistics (Spearman, log-log OLS, linear mixed model, within-species slope)
 analysis/03_robustness.py   analysis settings, leave-one-species-out, depth, Poisson thinning
 analysis/04_replicates.py   agreement between the two libraries of a species, HiCRep SCC, Fig. 4c with the other library
-analysis/05_tyba_spacing.py Tyba inter-array spacing versus chromosome size and shoulder (Supplementary Fig. 13a-c; panel d from ../polymer_simulations)
+analysis/05_tyba_spacing.py Tyba inter-array spacing versus chromosome size and shoulder (Extended Data Fig. 10a-c; panel d from ../polymer_simulations)
 anther/                     Hi-C from anthers at meiotic stages: enrichment over random ligation, background-corrected P(s)
-analysis/06_suppl_fig_hic.py Supplementary Fig. 12
+analysis/06_suppl_fig_hic.py Supplementary Fig. 13
 analysis/07_rugosa_diagnostic.py R. rugosa: why the shoulder is not resolved
 analysis/08_fig4.py         Fig. 4 (a-e), statistics and source data (a: seven species including R. pubera; e: barrier simulations)
 analysis/09_supplementary_table.py Supplementary Dataset 4 (xlsx)
+analysis/10_tyba_array_table.py   Supplementary Table 5 (Tyba array statistics, 19 species; results/Supplementary_Table_5_Tyba_arrays.tsv)
+analysis/11_tyba_table_xlsx.py    Supplementary Table 5 (xlsx)
 response_letter/            figures and tests used only in the response to referees (Response Fig. 6, library reproducibility)
 run_all.sh                  runs everything after extraction
 ```
