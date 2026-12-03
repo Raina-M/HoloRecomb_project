@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplementary Fig. 8 (revised): raw telomere NND, same layout as Fig. 2d.
+"""Supplementary Fig. 9 (revised): raw telomere NND, same layout as Fig. 2d.
 Original docstring: Replacement Fig. 2d: telomere nearest-neighbour distances normalised by nucleus size.
 Normalised NND = NND / sqrt(mean nucleus area of the species) (as in telomere_NND_stats.R).
 Group comparison: linear mixed model, log(normalised NND) ~ landscape group + (1 | species)."""

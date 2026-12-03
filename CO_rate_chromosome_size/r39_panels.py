@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R3.9 figures: revised Fig. 3b and Supplementary Fig. [MixedModel] (a, b). Run after r39_analysis.py."""
+"""R3.9 figures: revised Fig. 3b and Supplementary Fig. 10 (a, b). Run after r39_analysis.py."""
 import pandas as pd, numpy as np, json, statsmodels.formula.api as smf, warnings
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
